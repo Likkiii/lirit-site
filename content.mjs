@@ -18,7 +18,7 @@ export const site = {
   url: 'https://lirit16.github.io', // the web address
   postsFrom: 'https://lirit-preview.likhitajeesh20.workers.dev/api/posts', // where My Writing gets the newest Medium posts (src/worker.mjs)
   hidden: false, // true = ask Google not to list the site
-  title: 'Lirit Ajeesh',
+  title: 'Lirit Ajeesh - Content Creator',
   description: 'Fitness, football and advice. Footballer, lifter, writer, video guy. Still figuring it out, and filming some of it.',
 };
 

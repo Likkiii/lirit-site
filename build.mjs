@@ -69,7 +69,8 @@ const page = ({ file, title, body, lead, foot = 'someone sponsor futsal shoes pl
 ${abs ? `<link rel="canonical" href="${abs}/${file === 'index' ? '' : file + '.html'}"><meta property="og:url" content="${abs}/${file === 'index' ? '' : file + '.html'}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="${light ? '#ffffff' : theme}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d2ff1f'/%3E%3Ctext x='16' y='23' font-family='Montserrat,Arial,sans-serif' font-weight='700' font-size='19' text-anchor='middle' fill='%2312140f'%3E16%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" href="icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:site_name" content="Lirit Ajeesh">
 <link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
 ${lead && pics[lead] ? `<link rel="preload" href="${pics[lead]}" as="image" fetchpriority="high">` : ''}

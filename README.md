@@ -11,7 +11,7 @@ Four pages: Home, Fitness Coaching, My Writing, Achievements.
 ## Good to know
 
 - `site.background` in `content.mjs` switches Home, My Writing and Achievements between `'dark'` and `'white'`. Fitness Coaching is always black and red.
-- `site.hidden: true` keeps the site out of Google. Set it to `false` when it goes public.
+- `site.hidden: true` asks Google not to list the site. The Cloudflare preview is always kept out of Google.
 - `achievements.short: false` brings the full achievement text back.
 - My Writing gets the newest Medium posts from the Cloudflare updater (`site.postsFrom`) when someone opens the page. If that is down, it shows the posts saved in `src/medium-posts.json`, which every build refreshes. Medium only shares the newest 10 posts.
 - `saved/` holds full copies of earlier designs.

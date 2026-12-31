@@ -66,7 +66,7 @@ const page = ({ file, title, body, lead, foot = 'someone sponsor futsal shoes pl
 <meta property="og:type" content="website"><meta property="og:title" content="${e(title)}">
 <meta property="og:description" content="${e(site.description)}">
 <meta property="og:image" content="${abs ? abs + '/' : ''}share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-${abs ? `<meta property="og:url" content="${abs}/${file === 'index' ? '' : file + '.html'}">` : ''}
+${abs ? `<link rel="canonical" href="${abs}/${file === 'index' ? '' : file + '.html'}"><meta property="og:url" content="${abs}/${file === 'index' ? '' : file + '.html'}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="${light ? '#ffffff' : theme}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d2ff1f'/%3E%3Ctext x='16' y='23' font-family='Montserrat,Arial,sans-serif' font-weight='700' font-size='19' text-anchor='middle' fill='%2312140f'%3E16%3C/text%3E%3C/svg%3E">
@@ -234,5 +234,10 @@ page({ file: 'achievements', title: 'Achievements. How Lirit got here.', look: a
 </div></section>
 ${say}` });
 
-if (site.hidden) writeFileSync('dist/_headers', '/*\n  X-Robots-Tag: noindex, nofollow\n');
+writeFileSync('dist/_headers', '/*\n  X-Robots-Tag: noindex, nofollow\n'); // only Cloudflare reads this, so the preview stays out of Google
+if (site.url && !site.hidden) {
+  const at = ['', 'coaching.html', 'writing.html', 'achievements.html'].map(p => `<url><loc>${site.url}/${p}</loc></url>`).join('');
+  writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${at}</urlset>\n`);
+  writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
+}
 console.log(`Built dist/\n\nStill needed from Lirit:\n${missing.map(m => '  [ ] ' + m).join('\n')}`);

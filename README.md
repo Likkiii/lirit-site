@@ -15,3 +15,4 @@ Four pages: Home, Fitness Coaching, My Writing, Achievements.
 - `achievements.short: false` brings the full achievement text back.
 - My Writing gets the newest Medium posts from the Cloudflare updater (`site.postsFrom`) when someone opens the page. If that is down, it shows the posts saved in `src/medium-posts.json`, which every build refreshes. Medium only shares the newest 10 posts.
 - `saved/` holds full copies of earlier designs.
+- `static/` files go on the site as they are. Keep the `google...html` file there: it proves to Google Search Console that the site is Lirit's.

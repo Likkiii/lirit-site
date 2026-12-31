@@ -234,6 +234,7 @@ page({ file: 'achievements', title: 'Achievements. How Lirit got here.', look: a
 </div></section>
 ${say}` });
 
+cpSync('static', 'dist', { recursive: true }); // files that go on the site as they are, like Google’s ownership check
 writeFileSync('dist/_headers', '/*\n  X-Robots-Tag: noindex, nofollow\n'); // only Cloudflare reads this, so the preview stays out of Google
 if (site.url && !site.hidden) {
   const at = ['', 'coaching.html', 'writing.html', 'achievements.html'].map(p => `<url><loc>${site.url}/${p}</loc></url>`).join('');

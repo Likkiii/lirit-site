@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "deploy": "node build.mjs && npx wrangler deploy"
+    "publish-site": "node build.mjs && node publish.mjs",
+    "deploy-worker": "node build.mjs && npx wrangler deploy"
   }
 }

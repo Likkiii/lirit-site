@@ -32,4 +32,15 @@
       setTimeout(() => { word.textContent = words[i = (i + 1) % words.length]; word.classList.remove('swap'); }, 160);
     }, 2200);
   }
+
+  // My Writing: bring in newer Medium posts, if there are any. If this fails, the cards already on the page stay.
+  const posts = document.querySelector('#posts[data-from]');
+  if (posts) {
+    const list = x => [...x.querySelectorAll('[data-post]')].map(a => a.href + a.textContent).join('|');
+    fetch(posts.dataset.from, { signal: AbortSignal.timeout(8000) }).then(r => r.ok ? r.text() : '').then(html => {
+      const fresh = document.createElement('template');
+      fresh.innerHTML = html;
+      if (list(fresh.content) && list(fresh.content) !== list(posts)) posts.replaceChildren(fresh.content);
+    }).catch(() => {});
+  }
 }

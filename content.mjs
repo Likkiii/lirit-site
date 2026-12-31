@@ -15,7 +15,8 @@
 export const site = {
   background: 'dark', // Home and Achievements: 'white' or 'dark'. Fitness Coaching always stays black and red.
   name: 'Lirit Ajeesh',
-  url: 'https://lirit-preview.likhitajeesh20.workers.dev', // the web address. Change it when the real one is ready
+  url: 'https://lirit16.github.io', // the web address
+  postsFrom: 'https://lirit-preview.likhitajeesh20.workers.dev/api/posts', // where My Writing gets the newest Medium posts (src/worker.mjs)
   hidden: true, // true = Google can’t list the site. Set to false when it goes public
   title: 'Lirit Ajeesh',
   description: 'Fitness, football and advice. Footballer, lifter, writer, video guy. Still figuring it out, and filming some of it.',

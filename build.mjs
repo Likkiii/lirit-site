@@ -159,7 +159,7 @@ writeFileSync(store, JSON.stringify(posts, null, 2) + '\n');
 page({ file: 'writing', title: 'My Writing. Essays by Lirit Ajeesh.', body: `
 <section class="a-top"><div class="wrap"><h1>${t(writing.page.title)}</h1><p class="sub">${e(writing.line)}</p></div></section>
 <section class="feed"><div class="wrap"><p class="hand">${e(writing.page.note)}</p>
-  <div class="posts" id="posts">${cards(posts)}</div>
+  <div class="posts" id="posts" data-from="${e(site.postsFrom)}">${cards(posts)}</div>
   <div class="row"><a class="btn" href="${links.medium}" ${ext}>${icons.medium}${e(writing.page.follow)}</a>${links.substack ? `<a class="btn line" href="${links.substack}" ${ext}>${icons.substack}Read on Substack</a>` : ''}</div>
 </div></section>
 ${say}` });

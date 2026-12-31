@@ -54,6 +54,7 @@ const tabs = [['index', 'Home', 'home'], ['coaching', 'Fitness Coaching', 'coach
 const white = site.background === 'white';
 
 // ---------- page shell
+const logo = readFileSync('src/logo.svg', 'utf8').trim(); // handwritten L16, same as the icon in static/
 const page = ({ file, title, body, lead, foot = 'someone sponsor futsal shoes pls', theme = '#080b09', look = '' }) => {
   const light = file !== 'coaching' && white;
   const skin = file === 'coaching' ? '' : white ? 'light' : 'night';
@@ -79,7 +80,7 @@ ${lead && pics[lead] ? `<link rel="preload" href="${pics[lead]}" as="image" fetc
 </head><body class="${file === 'writing' ? 'essays' : file}${look && ` ${look}`}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="logo" href="index.html" aria-label="Lirit Ajeesh, home">lirit<b>.16</b></a>
+  <a class="logo" href="index.html" aria-label="Lirit Ajeesh, home">${logo}</a>
   <nav class="tabs" aria-label="Main">${tabs.map(([p, name, icon]) => `<a${p === 'coaching' ? ' class="hot"' : ''} href="${p}.html"${p === file ? ' aria-current="page"' : ''}>${icons[icon]}<span>${name}</span></a>`).join('')}</nav>
   ${dm('DMs open', 'open')}
   <div class="sprint" aria-hidden="true"><i id="sprint"></i></div>

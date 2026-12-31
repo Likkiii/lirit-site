@@ -69,7 +69,7 @@ const page = ({ file, title, body, lead, foot = 'someone sponsor futsal shoes pl
 ${abs ? `<link rel="canonical" href="${abs}/${file === 'index' ? '' : file + '.html'}"><meta property="og:url" content="${abs}/${file === 'index' ? '' : file + '.html'}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="${light ? '#ffffff' : theme}">
-<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" href="icon-192.png?v=2" sizes="192x192"><link rel="icon" type="image/png" href="icon-512.png?v=2" sizes="512x512"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" href="icon-192.png?v=3" sizes="192x192"><link rel="icon" type="image/png" href="icon-512.png?v=3" sizes="512x512"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta property="og:site_name" content="Lirit Ajeesh">
 <link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>

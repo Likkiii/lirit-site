@@ -1,0 +1,16 @@
+# Lirit's site
+
+Four pages: Home, Fitness Coaching, My Writing, Achievements.
+
+- **Words and links:** edit `content.mjs`.
+- **Photos:** put them in `images/` using the slot name (`main.jpg`, `reel-1.jpg`, `captain.jpg`, ...). The slots are listed in `content.mjs`.
+- **Build:** `npm run build`. The finished site lands in `dist/`, and it prints what is still missing. Needs Node and `cwebp` (`brew install webp`).
+- **Publish:** `npm run deploy`. Builds, then puts it on Cloudflare. Needs a Cloudflare login (`npx wrangler login`).
+
+## Good to know
+
+- `site.background` in `content.mjs` switches Home, My Writing and Achievements between `'dark'` and `'white'`. Fitness Coaching is always black and red.
+- `site.hidden: true` keeps the site out of Google. Set it to `false` and update `site.url` when it goes public.
+- `achievements.short: false` brings the full achievement text back.
+- My Writing reads the Medium feed when someone opens the page (`src/worker.mjs`). If Medium is down, it shows the posts saved in `src/medium-posts.json`, which every build refreshes. Medium only shares the newest 10 posts.
+- `saved/` holds full copies of earlier designs.

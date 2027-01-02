@@ -72,6 +72,10 @@ ${abs ? `<link rel="canonical" href="${abs}/${file === 'index' ? '' : file + '.h
 <meta name="theme-color" content="${light ? '#ffffff' : theme}">
 <link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" href="icon-192.png?v=3" sizes="192x192"><link rel="icon" type="image/png" href="icon-512.png?v=3" sizes="512x512"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta property="og:site_name" content="Lirit Ajeesh">
+${file === 'index' && abs ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebSite', '@id': `${abs}/#site`, name: 'Lirit Ajeesh', alternateName: ['Lirit', 'L16', 'lirit16.github.io'], url: `${abs}/` },
+    { '@type': 'Person', '@id': `${abs}/#lirit`, name: 'Lirit Ajeesh', url: `${abs}/`, sameAs: [links.instagram, links.youtube, links.linkedin, links.medium, links.substack].filter(Boolean) },
+  ] })}</script>` : ''}
 <link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
 ${lead && pics[lead] ? `<link rel="preload" href="${pics[lead]}" as="image" fetchpriority="high">` : ''}
@@ -113,7 +117,7 @@ page({ file: 'index', title: site.title, lead: 'main', foot: home.thanks, body: 
   <div class="hero-photo">${photo('main', { eager: true })}<p class="hand">${e(h.note)}</p></div>
   <div class="hero-text">
     <h1>${e(h.hello)} <b>${e(site.name)}</b></h1>
-    <p class="rotor"><span class="sr">${e(h.words.join(', '))}</span><span aria-hidden="true" data-words="${e(h.words.join('|'))}">${e(h.words[0])}</span></p>
+    <p class="rotor"><span class="sr">${e(h.words.join(', '))}</span><span aria-hidden="true" data-nosnippet data-words="${e(h.words.join('|'))}">${e(h.words[0])}</span></p>
     <p class="intro">${e(h.what)} ${e(h.sub)}</p>
     <div class="row">${dm(h.dm)}<a class="btn line" href="#made">${e(h.see)}</a></div>
     <a class="now" href="coaching.html">${pics['fitness-thumb'] ? `<i style="background-image:url(${pics['fitness-thumb']})"></i>` : ''}<span><small>${e(h.now.line)}</small><strong>${e(h.now.what)}</strong></span><em>${e(h.now.go)}${icons.go}</em></a>

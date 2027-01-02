@@ -55,7 +55,8 @@ const white = site.background === 'white';
 
 // ---------- page shell
 const logo = readFileSync('src/logo.svg', 'utf8').trim(); // handwritten L16, same as the icon in static/
-const page = ({ file, title, body, lead, foot = 'someone sponsor futsal shoes pls', theme = '#080b09', look = '' }) => {
+const page = ({ file, body, lead, foot = 'someone sponsor futsal shoes pls', theme = '#080b09', look = '' }) => {
+  const { title, about } = site.search[file];
   const light = file !== 'coaching' && white;
   const skin = file === 'coaching' ? '' : white ? 'light' : 'night';
   const abs = site.url ? site.url.replace(/\/$/, '') : '';
@@ -63,9 +64,9 @@ const page = ({ file, title, body, lead, foot = 'someone sponsor futsal shoes pl
 <html lang="en"${skin && ` class="${skin}"`}><head><meta charset="utf-8">${site.hidden ? '<meta name="robots" content="noindex,nofollow">' : ''}
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${e(title)}</title>
-<meta name="description" content="${e(site.description)}">
+<meta name="description" content="${e(about)}">
 <meta property="og:type" content="website"><meta property="og:title" content="${e(title)}">
-<meta property="og:description" content="${e(site.description)}">
+<meta property="og:description" content="${e(about)}">
 <meta property="og:image" content="${abs ? abs + '/' : ''}share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 ${abs ? `<link rel="canonical" href="${abs}/${file === 'index' ? '' : file + '.html'}"><meta property="og:url" content="${abs}/${file === 'index' ? '' : file + '.html'}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
@@ -112,7 +113,7 @@ const say = `<section class="say" id="say-hi"><div class="wrap">
   <div class="row">${dm(h.dm)}${links.email ? `<a class="btn line" href="mailto:${links.email}">${icons.email}${e(links.email)}</a>` : ''}</div>${chipList('email')}
 </div></section>`;
 
-page({ file: 'index', title: site.title, lead: 'main', foot: home.thanks, body: `
+page({ file: 'index', lead: 'main', foot: home.thanks, body: `
 <section class="hero">${pitch}<div class="wrap">
   <div class="hero-photo">${photo('main', { eager: true })}<p class="hand">${e(h.note)}</p></div>
   <div class="hero-text">
@@ -162,7 +163,7 @@ try {
   else console.log(`Medium answered ${feed.status}, using the saved posts`);
 } catch { console.log('Medium could not be reached, using the saved posts'); }
 writeFileSync(store, JSON.stringify(posts, null, 2) + '\n');
-page({ file: 'writing', title: 'My Writing. Essays by Lirit Ajeesh.', body: `
+page({ file: 'writing', body: `
 <section class="a-top"><div class="wrap"><h1>${t(writing.page.title)}</h1><p class="sub">${e(writing.line)}</p></div></section>
 <section class="feed"><div class="wrap"><p class="hand">${e(writing.page.note)}</p>
   <div class="posts" id="posts" data-from="${e(site.postsFrom)}">${cards(posts)}</div>
@@ -182,7 +183,7 @@ need(site.url, 'Final web address (for the share preview)');
 missing.push('Price for training, if you want one shown (it says "DM for details" now)');
 
 const goal = (g, id, extra = '') => `<article id="${id}"><h3>${e(g.title)}</h3><p>${e(g.line)}</p><ul>${g.list.map(x => `<li>${e(x)}</li>`).join('')}</ul>${extra}${dm(`DM me “${g.word}”`, 'btn')}</article>`;
-page({ file: 'coaching', title: 'Fitness Coaching. Start your transformation with Lirit.', lead: 'fitness', foot: '', theme: '#090506', look: c.fonts, body: `
+page({ file: 'coaching', lead: 'fitness', foot: '', theme: '#090506', look: c.fonts, body: `
 <section class="c-hero"><div class="wrap">
   <h1>${t(c.title)}</h1><p class="sub">${e(c.topLine)}</p><p class="start"><b>${e(c.start.big)}</b> ${e(c.start.line)}</p>${dm(c.button, 'btn')}
 </div><div class="lead">${photo('fitness', { eager: true })}</div></section>
@@ -219,7 +220,7 @@ const row = r => `<article class="row"><div><h3>${e(r.title)}</h3><p>${e(words(r
 // a name in a hook can link to that person's Instagram
 const hook = x => x.person ? e(x.hook).replace(new RegExp(x.person.name.replace(/ /g, '\\s')), m => `<a class="who" href="${x.person.url}" ${ext} data-handle="${e(x.person.handle)} on Instagram">${m}</a>`) : e(x.hook);
 const item = x => `<div${x.look ? ` class="${x.look}"` : ''}><dt>${x.look === 'tedx' ? e(x.title).replace('TEDx', '<b>TEDx</b>') : e(x.title)}</dt><dd><b>${hook(x)}</b>${a.short && x.role ? `<strong>${e(x.role)}</strong>` : ''}<p>${e(words(x))}</p>${x.more ? `<a class="btn" href="${x.more.url}" ${ext}>${icons.instagram}${e(x.more.text)}</a>` : ''}</dd>${a.short && x.steps ? `<dd class="steps"><ol>${x.steps.map(([b, c]) => `<li><strong>${e(b)}</strong><span>${e(c)}</span></li>`).join('')}</ol><ul>${x.highlights.map(h => `<li>${e(h)}</li>`).join('')}</ul></dd>` : ''}</div>`;
-page({ file: 'achievements', title: 'Achievements. How Lirit got here.', look: a.short ? 'brief' : '', body: `
+page({ file: 'achievements', look: a.short ? 'brief' : '', body: `
 <section class="a-top"><div class="wrap"><h1>${t(a.title)}</h1><p class="sub">${e(a.line)}</p></div></section>
 
 <section class="half"><div class="wrap"><div class="name"><h2>${e(col.name)}</h2><p class="hand">${e(col.half)}</p></div><p>${e(col.what)}</p>

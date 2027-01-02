@@ -18,8 +18,13 @@ export const site = {
   url: 'https://lirit16.github.io', // the web address
   postsFrom: 'https://lirit-preview.likhitajeesh20.workers.dev/api/posts', // where My Writing gets the newest Medium posts (src/worker.mjs)
   hidden: false, // true = ask Google not to list the site
-  title: 'Lirit Ajeesh - Content Creator',
-  description: 'Fitness, football and advice. Footballer, lifter, writer, video guy. Still figuring it out, and filming some of it.',
+  // What Google and shared links show for each page
+  search: {
+    index: { title: 'Lirit Ajeesh - Content Creator', about: 'Hey, I’m Lirit Ajeesh. I make stuff about fitness, football and just lifestyle. Reels, YouTube and writing, all in one place.' },
+    coaching: { title: 'Fitness Coaching - Lirit Ajeesh', about: 'Want to get faster or build a lean physique? Lean is law. See my journey and DM me to start.' },
+    writing: { title: 'My Writing - Lirit Ajeesh', about: 'Things I’ve thought about for too long. Essays by Lirit Ajeesh, fresh from Medium.' },
+    achievements: { title: 'Achievements - Lirit Ajeesh', about: 'School, college, football, fashion. Captain of MIC’s men’s football team, TEDxMAHE crew, AM Plus editor and more.' },
+  },
 };
 
 export const links = {
